@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121114">
+<title>مِفتاح — حوّل النص اللي اتكتب بلوحة غلط</title>
+<meta name="description" content="مِفتاح: كتبت بالإنجليزي ولوحة المفاتيح على العربي؟ حوّل النص فورًا بين لوحة المفاتيح العربية والإنجليزية، من غير أي مكتبات.">
+<link rel="canonical" href="https://gamal215.github.io/miftah/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مِفتاح">
+<meta property="og:title" content="مِفتاح — حوّل النص اللي اتكتب بلوحة غلط">
+<meta property="og:description" content="«اثممخ» بقت «hello». حوّل بين لوحة المفاتيح العربية والإنجليزية في ثانية.">
+<meta property="og:url" content="https://gamal215.github.io/miftah/">
+<meta property="og:locale" content="ar">
+<style>
+:root{--bg:#121114;--surface:#151619;--surface2:#1F2220;--line:#2E2D2C;--dim:#686C5A;--text:#FFFFFF;--accent:#D3FD37;
+ --font:"Segoe UI","Noto Naskh Arabic","Amiri",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 4px}
+h1{margin:0;font-size:30px;letter-spacing:.5px}
+h1 .dot{color:var(--accent)}
+.sub{margin:6px 0 0;color:var(--dim);font-size:14px;max-width:54ch}
+main{padding:16px 0 34px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card + .card{margin-top:14px}
+h2{font-size:15px;margin:0 0 10px;color:var(--dim);font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.fld{display:block;font-size:13px;color:var(--dim);margin:0 0 6px}
+textarea{width:100%;min-height:110px;resize:vertical;background:var(--surface2);color:var(--text);
+ border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--font);font-size:16px;line-height:1.8}
+textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;
+ padding:10px 16px;font-family:var(--font);font-size:14px;cursor:pointer}
+button.primary{background:var(--accent);color:#121114;border-color:var(--accent);font-weight:700}
+button:active{transform:translateY(1px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--dim);padding:7px 14px;font-size:13px}
+.seg button.on{background:var(--accent);color:#121114;font-weight:700}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--dim)}
+.out{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:16px;
+ line-height:2;white-space:pre-wrap;word-wrap:break-word;min-height:70px;direction:ltr;text-align:left}
+.out.ar{direction:rtl;text-align:right}
+.hint{font-size:12.5px;color:var(--dim);margin:8px 0 0}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0 30px;color:var(--dim);font-size:12.5px}
+@media (max-width:560px){h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>مِفتاح<span class="dot">.</span></h1>
+  <p class="sub">كتبت بالإنجليزي ولوحة المفاتيح على العربي؟ الصق النص وهيتحوّل في ثانية.</p>
+</header>
+
+<main>
+  <section class="card">
+    <label class="fld" for="src">النص</label>
+    <textarea id="src" spellcheck="false">اثممخ صخقمي</textarea>
+    <div class="row">
+      <div class="seg" id="seg">
+        <button data-v="auto" class="on">تلقائي</button>
+        <button data-v="toEn">لعربي؟ للإنجليزي</button>
+        <button data-v="toAr">لإنجليزي؟ للعربي</button>
+      </div>
+    </div>
+    <p class="hint">«تلقائي» بيعرف الاتجاه لوحده: لو النص فيه حروف عربية بيحوّله إنجليزي، والعكس.</p>
+  </section>
+
+  <section class="card">
+    <h2>النتيجة <span class="badge" id="badge">—</span></h2>
+    <div class="out" id="out"></div>
+    <div class="row">
+      <button class="primary" id="copy">انسخ النتيجة</button>
+      <button id="swap">بدّل الاتجاه</button>
+    </div>
+    <p class="hint">بيحوّل الحروف الأساسية على لوحة المفاتيح العربية (١٠١). التشكيل والحروف المشكّلة مش بتتحوّل، وبيتسابوا زي ما هما.</p>
+  </section>
+</main>
+
+<footer>© جمال أيمن — أداة عربية بتشتغل في المتصفح، من غير أي مكتبات ولا رفع للنص لأي سيرفر.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // QWERTY -> Arabic 101 (explicit, no index maths)
+  var MAP = {
+    q:'ض', w:'ص', e:'ث', r:'ق', t:'ف', y:'غ', u:'ع', i:'ه', o:'خ', p:'ح', '[':'ج', ']':'د',
+    a:'ش', s:'س', d:'ي', f:'ب', g:'ل', h:'ا', j:'ت', k:'ن', l:'م', ';':'ك', "'":'ط',
+    z:'ئ', x:'ء', c:'ؤ', v:'ر', b:'لا', n:'ى', m:'ة', ',':'و', '.':'ز', '/':'ظ', '`':'ذ'
+  };
+  var toArMap = {}, toEnMap = {};
+  Object.keys(MAP).forEach(function(k){ toArMap[k] = MAP[k]; if(MAP[k].length === 1) toEnMap[MAP[k]] = k; });
+  var extra = {'،':',', '؛':';', '؟':'?', '٪':'%', '٫':'.', '٬':','};
+
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function hasArabic(t){ return /[\u0600-\u06FF]/.test(t); }
+  function hasLatin(t){ return /[A-Za-z]/.test(t); }
+
+  function toEn(t){
+    var out = '', conv = 0;
+    for (var i = 0; i < t.length; i++){
+      var ch = t[i], low = ch;
+      if (ch === '\u0644' && t[i+1] === '\u0627'){ out += 'b'; conv++; i++; continue; }
+      if (toEnMap[ch] !== undefined){ out += toEnMap[ch]; conv++; }
+      else if (extra[ch] !== undefined){ out += extra[ch]; conv++; }
+      else if (ch === ' '){ out += ' '; }
+      else if (/[\u0660-\u0669]/.test(ch)){ out += String(ch.charCodeAt(0) - 0x0660); conv++; }
+      else out += ch;
+    }
+    return {text: out, conv: conv};
+  }
+  function toAr(t){
+    var out = '', conv = 0;
+    for (var i = 0; i < t.length; i++){
+      var ch = t[i], low = ch.toLowerCase();
+      if (toArMap[low] !== undefined){ out += toArMap[low]; conv++; }
+      else if (/[0-9]/.test(ch)){ out += String.fromCharCode(0x0660 + (+ch)); conv++; }
+      else out += ch;
+    }
+    return {text: out, conv: conv};
+  }
+
+  var src = document.getElementById('src'), out = document.getElementById('out');
+  var badge = document.getElementById('badge');
+  var mode = 'auto';
+
+  function direction(){
+    if (mode === 'toEn') return 'toEn';
+    if (mode === 'toAr') return 'toAr';
+    var t = src.value;
+    if (hasArabic(t) && !hasLatin(t)) return 'toEn';
+    if (hasLatin(t) && !hasArabic(t)) return 'toAr';
+    if (hasArabic(t)) return 'toEn';
+    return 'toAr';
+  }
+
+  function run(){
+    var dir = direction();
+    var r = dir === 'toEn' ? toEn(src.value) : toAr(src.value);
+    out.textContent = r.text;
+    out.className = 'out' + (dir === 'toAr' ? ' ar' : '');
+    badge.textContent = r.conv ? (ar(r.conv) + ' حرف اتحوّل') : 'مفيش حروف تتحوّل';
+    window.__miftah = {dir: dir, text: r.text, conv: r.conv};
+  }
+
+  document.getElementById('seg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    mode = b.getAttribute('data-v');
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); });
+    run();
+  });
+  document.getElementById('swap').addEventListener('click', function(){
+    var seg = document.getElementById('seg');
+    var next = window.__miftah.dir === 'toEn' ? 'toAr' : 'toEn';
+    mode = next;
+    Array.prototype.forEach.call(seg.querySelectorAll('button'), function(x){ x.classList.toggle('on', x.getAttribute('data-v') === next); });
+    var t = src.value;
+    src.value = window.__miftah.text;
+    run();
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var btn = this, txt = out.textContent;
+    function done(ok){ btn.textContent = ok ? 'اتنسخ ✓' : 'مقدرتش أنسخ'; setTimeout(function(){ btn.textContent = 'انسخ النتيجة'; }, 1500); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
+    else done(false);
+  });
+  var t; src.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 120); });
+  run();
+})();
+</script>
+</body>
+</html>
