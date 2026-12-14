@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+:root{--bg:#121114;--surface:#151619;--surface2:#1F2220;--line:#2E2D2C;--dim:#686C5A;--text:#FFFFFF;--accent:#D3FD37;
+ --font:"Segoe UI","Noto Naskh Arabic","Amiri",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden}
+.wrap{width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:96px;letter-spacing:1px;line-height:1}
+h1 .dot{color:var(--accent)}
+.sub{font-size:30px;color:var(--dim);margin-top:16px;max-width:900px;line-height:1.5}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 28px}
+.hunk{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.hunk:last-child{margin-bottom:0}
+.a{font-size:28px;color:rgba(255,255,255,.62);line-height:1.6;direction:rtl;text-align:right}
+.b{font-size:28px;color:var(--accent);line-height:1.6;direction:ltr;text-align:left}
+.lbl{font-size:17px;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:0 8px;margin-inline-end:12px}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--dim)}
+.foot b{color:var(--text);font-weight:600}
+</style></head><body>
+<div class="wrap">
+  <div>
+    <h1>مِفتاح<span class="dot">.</span></h1>
+    <p class="sub">كتبت ولوحة المفاتيح على الغلط؟ حوّل النص في ثانية</p>
+  </div>
+  <div class="panel">
+    <div class="hunk">
+      <div class="a"><span class="lbl">عربي</span>اثممخ صخقمي</div>
+      <div class="b"><span class="lbl">EN</span>hello world</div>
+    </div>
+    <div class="hunk">
+      <div class="a"><span class="lbl">عربي</span>شسيب خؤ حثقش</div>
+      <div class="b"><span class="lbl">EN</span>asdf oc pera</div>
+    </div>
+  </div>
+  <div class="foot"><span>© جمال أيمن</span><span><b>gamal215.github.io/miftah</b></span></div>
+</div>
+</body></html>
